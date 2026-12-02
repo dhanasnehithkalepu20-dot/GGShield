@@ -22,9 +22,13 @@ st.write(
     "Machine Learning and Generative AI."
 )
 
-# Load API key from environment
+# Load API key securely from Streamlit Cloud Secrets
+try:
+    api_key = st.secrets.get("GEMINI_API_KEY")
+except Exception:
+    api_key = None
 
-api_key = os.environ.get("GEMINI_API_KEY")
+api_key = api_key or os.environ.get("GEMINI_API_KEY")
 
 # Load saved ML components
 
